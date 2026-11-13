@@ -1,0 +1,5 @@
+- Output ONLY code changes. No explanations or conversational filler.
+- Tech stack: Laravel 13, Blade, Tailwind CSS, MySQL.
+- Primary language: Arabic (RTL `dir="rtl"`) with English medical terms.
+- Font: 'Cairo' via Google Fonts.
+- Register middleware in `bootstrap/app.php` (Laravel 11+ architecture).
