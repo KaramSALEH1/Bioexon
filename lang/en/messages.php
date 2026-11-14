@@ -1,0 +1,23 @@
+<?php
+return [
+    'home' => 'Home',
+    'products' => 'Products',
+    'contact' => 'Contact Us',
+    'dashboard' => 'Dashboard',
+    'hero_title' => 'Reliable medicine, reaching wherever it is needed',
+    'hero_subtitle' => 'Reliable Pharmaceutical Solutions - Import Export Distribution',
+    'about_title' => 'About Us',
+    'about_text' => 'A company specialized in the import, export, and distribution of medicines and pharmaceutical products. We secure the needs of the health sector through reliable partnerships with suppliers and manufacturers. We focus on providing hospitals and health institutions with necessary medications, committed to product quality, supply reliability, and distribution efficiency.',
+    'services_title' => 'Our Services',
+    'contact_title' => 'Contact Us',
+    'subject' => 'Subject',
+    'message' => 'Message',
+    'send' => 'Send',
+    'contact_note' => 'Your message will be sent using your registered account details.',
+    'products_catalog' => 'Products Catalog',
+    'all_categories' => 'All Categories',
+    'dosage_form' => 'Dosage Form:',
+    'view_details' => 'View Details',
+    'services_management' => 'Services Management',
+    'products_management' => 'Products Management',
+];

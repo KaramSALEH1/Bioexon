@@ -4,8 +4,8 @@
         <div class="pointer-events-none absolute bottom-0 -end-16 h-64 w-64 rounded-full bg-bio-primary/30 blur-3xl"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
             <p class="text-bio-cyan font-semibold mb-4">بيوكسون لاستيراد وتصدير الأدوية</p>
-            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight max-w-4xl">دواء موثوق، يصل إلى حيث يحتاجه الجميع</h1>
-            <p class="mt-6 max-w-2xl text-lg text-bio-ice/90 leading-8">من حلب إلى شركاء الرعاية الصحية، ندير الاستيراد والتصدير والتوزيع بحيث يبقى الدواء بجودته ويصل في وقته.</p>
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight max-w-4xl">{{ __('messages.hero_title') }}</h1>
+            <p class="mt-6 max-w-2xl text-lg text-bio-ice/90 leading-8">{{ __('messages.hero_subtitle') }}</p>
             <div class="mt-10 flex flex-wrap gap-4">
                 <a href="{{ route('products.index') }}" class="rounded-full bg-bio-cyan px-6 py-3 font-bold text-bio-darkest hover:bg-bio-white">تصفح المنتجات</a>
                 <a href="{{ route('contact.index') }}" class="rounded-full border border-bio-white/40 px-6 py-3 font-bold hover:bg-white/10">تواصل معنا</a>
@@ -16,9 +16,9 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div class="grid gap-10 lg:grid-cols-2 items-center">
             <div>
-                <p class="text-bio-primary font-semibold">من نحن</p>
+                <p class="text-bio-primary font-semibold">{{ __('messages.about_title') }}</p>
                 <h2 class="mt-2 text-3xl font-extrabold">بيوكسون، جسر دوائي من حلب</h2>
-                <p class="mt-4 leading-8 text-bio-navy/80">بيوكسون شركة سورية مقرّها حلب، تعمل في استيراد وتصدير الأدوية وتوزيعها. نربط المصنّعين بشركاء الرعاية الصحية، ونحرص على أن يصل الدواء بجودة محفوظة وفي الوقت المناسب إلى من يحتاجه.</p>
+                <p class="mt-4 leading-8 text-bio-navy/80">{{ __('messages.about_text') }}</p>
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="rounded-3xl bg-bio-white p-6 shadow-sm border border-bio-blue/10">
@@ -41,7 +41,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div class="flex items-end justify-between gap-4 mb-10">
                 <div>
-                    <p class="text-bio-primary font-semibold">خدماتنا</p>
+                    <p class="text-bio-primary font-semibold">{{ __('messages.services_title') }}</p>
                     <h2 class="mt-2 text-3xl font-extrabold">ما نقدّمه لشركاء الدواء</h2>
                 </div>
             </div>

@@ -6,9 +6,9 @@
             </a>
 
             <div class="hidden md:flex items-center gap-6 text-sm font-semibold">
-                <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-bio-cyan' : 'hover:text-bio-cyan' }}">الرئيسية</a>
-                <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'text-bio-cyan' : 'hover:text-bio-cyan' }}">المنتجات</a>
-                <a href="{{ route('contact.index') }}" class="{{ request()->routeIs('contact.*') ? 'text-bio-cyan' : 'hover:text-bio-cyan' }}">تواصل معنا</a>
+                <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-bio-cyan' : 'hover:text-bio-cyan' }}">{{ __('messages.home') }}</a>
+                <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'text-bio-cyan' : 'hover:text-bio-cyan' }}">{{ __('messages.products') }}</a>
+                <a href="{{ route('contact.index') }}" class="{{ request()->routeIs('contact.*') ? 'text-bio-cyan' : 'hover:text-bio-cyan' }}">{{ __('messages.contact') }}</a>
                 @if (auth()->check() && auth()->user()->is_admin)
                     <a href="{{ route('admin.dashboard') }}" class="rounded-full bg-bio-cyan px-4 py-2 text-bio-darkest hover:bg-bio-white">لوحة التحكم</a>
                 @endif
@@ -25,6 +25,12 @@
                     <a href="{{ route('login') }}" class="hover:text-bio-cyan">تسجيل الدخول</a>
                     <a href="{{ route('register') }}" class="rounded-full bg-bio-primary px-4 py-2 hover:bg-bio-blue">إنشاء حساب</a>
                 @endauth
+
+                @if(app()->getLocale() === 'ar')
+                    <a href="{{ route('lang.switch', 'en') }}" class="text-sm font-semibold text-bio-blue hover:text-bio-primary transition px-3 py-2">English</a>
+                @else
+                    <a href="{{ route('lang.switch', 'ar') }}" class="text-sm font-semibold text-bio-blue hover:text-bio-primary transition font-['Cairo'] px-3 py-2">العربية</a>
+                @endif
             </div>
 
             <button @click="open = ! open" class="md:hidden inline-flex items-center justify-center p-2 rounded-md hover:bg-white/10" aria-label="القائمة">
