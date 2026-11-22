@@ -9,11 +9,18 @@ class Category extends Model
 {
     protected $fillable = [
         'name',
+        'name_en',
         'slug',
+        'type',
     ];
 
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);
+    }
+
+    public function getLocalizedNameAttribute(): string
+    {
+        return app()->getLocale() === 'en' && $this->name_en ? $this->name_en : $this->name;
     }
 }

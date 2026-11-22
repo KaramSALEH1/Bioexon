@@ -23,7 +23,7 @@ class ProductController extends Controller
     {
         return view('admin.products.create', [
             'product' => new Product,
-            'categories' => Category::query()->orderBy('name')->get(),
+            'categories' => Category::query()->orderBy('type')->orderBy('name')->get(),
         ]);
     }
 
@@ -42,7 +42,7 @@ class ProductController extends Controller
     {
         return view('admin.products.edit', [
             'product' => $product,
-            'categories' => Category::query()->orderBy('name')->get(),
+            'categories' => Category::query()->orderBy('type')->orderBy('name')->get(),
         ]);
     }
 
@@ -77,9 +77,12 @@ class ProductController extends Controller
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
             'name' => ['required', 'string', 'max:255'],
+            'name_en' => ['nullable', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255'],
             'description' => ['required', 'string'],
+            'description_en' => ['nullable', 'string'],
             'dosage_form' => ['required', 'string', 'max:255'],
+            'dosage_form_en' => ['nullable', 'string', 'max:255'],
             'image' => [$creating ? 'required' : 'nullable', 'image', 'max:4096'],
         ], [
             'category_id.required' => 'التصنيف مطلوب.',

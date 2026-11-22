@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>لوحة التحكم | بيوكسون</title>
+        <title>{{ __('messages.admin_title') }}</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,15 +18,16 @@
             <aside class="md:w-72 bg-bio-navy text-bio-white md:min-h-screen">
                 <div class="px-6 py-6 border-b border-white/10">
                     <a href="{{ route('home') }}">
-                        <img src="{{ asset('images/logo.svg') }}" alt="بيوكسون" class="h-11 w-auto">
+                        <img src="{{ asset('images/logo.svg') }}" alt="{{ __('messages.brand') }}" class="h-11 w-auto">
                     </a>
-                    <p class="mt-3 text-xs text-bio-ice/70">لوحة إدارة بيوكسون</p>
+                    <p class="mt-3 text-xs text-bio-ice/70">{{ __('messages.admin_panel') }}</p>
                 </div>
                 <nav class="p-4 flex md:flex-col gap-2 text-sm font-semibold">
-                    <a href="{{ route('admin.dashboard') }}" class="rounded-xl px-4 py-3 {{ request()->routeIs('admin.dashboard') ? 'bg-bio-primary text-white' : 'hover:bg-white/10' }}">لوحة التحكم</a>
-                    <a href="{{ route('admin.services.index') }}" class="rounded-xl px-4 py-3 {{ request()->routeIs('admin.services.*') ? 'bg-bio-primary text-white' : 'hover:bg-white/10' }}">إدارة الخدمات</a>
-                    <a href="{{ route('admin.products.index') }}" class="rounded-xl px-4 py-3 {{ request()->routeIs('admin.products.*') ? 'bg-bio-primary text-white' : 'hover:bg-white/10' }}">إدارة المنتجات</a>
-                    <a href="{{ route('home') }}" class="rounded-xl px-4 py-3 hover:bg-white/10">العودة للموقع</a>
+                    <a href="{{ route('admin.dashboard') }}" class="rounded-xl px-4 py-3 {{ request()->routeIs('admin.dashboard') ? 'bg-bio-primary text-white' : 'hover:bg-white/10' }}">{{ __('messages.dashboard') }}</a>
+                    <a href="{{ route('admin.services.index') }}" class="rounded-xl px-4 py-3 {{ request()->routeIs('admin.services.*') ? 'bg-bio-primary text-white' : 'hover:bg-white/10' }}">{{ __('messages.services_management') }}</a>
+                    <a href="{{ route('admin.categories.index') }}" class="rounded-xl px-4 py-3 {{ request()->routeIs('admin.categories.*') ? 'bg-bio-primary text-white' : 'hover:bg-white/10' }}">{{ __('messages.categories') }}</a>
+                    <a href="{{ route('admin.products.index') }}" class="rounded-xl px-4 py-3 {{ request()->routeIs('admin.products.*') ? 'bg-bio-primary text-white' : 'hover:bg-white/10' }}">{{ __('messages.products_management') }}</a>
+                    <a href="{{ route('home') }}" class="rounded-xl px-4 py-3 hover:bg-white/10">{{ __('messages.back_to_site') }}</a>
                 </nav>
             </aside>
 

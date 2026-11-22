@@ -12,9 +12,12 @@ class Product extends Model
     protected $fillable = [
         'category_id',
         'name',
+        'name_en',
         'slug',
         'description',
+        'description_en',
         'dosage_form',
+        'dosage_form_en',
         'image',
     ];
 
@@ -26,6 +29,21 @@ class Product extends Model
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+
+    public function getLocalizedNameAttribute(): string
+    {
+        return app()->getLocale() === 'en' && $this->name_en ? $this->name_en : $this->name;
+    }
+
+    public function getLocalizedDescriptionAttribute(): string
+    {
+        return app()->getLocale() === 'en' && $this->description_en ? $this->description_en : $this->description;
+    }
+
+    public function getLocalizedDosageFormAttribute(): string
+    {
+        return app()->getLocale() === 'en' && $this->dosage_form_en ? $this->dosage_form_en : $this->dosage_form;
     }
 
     protected function imageUrl(): Attribute

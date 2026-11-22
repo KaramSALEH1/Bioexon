@@ -12,9 +12,17 @@ class ProductController extends Controller
     public function index(Request $request): View
     {
         $categorySlug = $request->string('category')->toString();
+        $type = $request->string('type')->toString();
+
+        if (! in_array($type, ['medicine', 'medical_supplies'], true)) {
+            $type = '';
+        }
 
         $products = Product::query()
             ->with('category')
+            ->when($type !== '', function ($query) use ($type) {
+                $query->whereHas('category', fn ($category) => $category->where('type', $type));
+            })
             ->when($categorySlug !== '', function ($query) use ($categorySlug) {
                 $query->whereHas('category', fn ($category) => $category->where('slug', $categorySlug));
             })
@@ -24,8 +32,12 @@ class ProductController extends Controller
 
         return view('products.index', [
             'products' => $products,
-            'categories' => Category::query()->orderBy('name')->get(),
+            'categories' => Category::query()
+                ->when($type !== '', fn ($query) => $query->where('type', $type))
+                ->orderBy('name')
+                ->get(),
             'activeCategory' => $categorySlug,
+            'activeType' => $type,
         ]);
     }
 

@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>بيوكسون لاستيراد وتصدير الأدوية</title>
+        <title>{{ __('messages.brand_full') }}</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,25 +32,25 @@
             <footer class="bg-bio-darkest text-bio-ice">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-8 md:grid-cols-3">
                     <div>
-                        <img src="{{ asset('images/logo.svg') }}" alt="بيوكسون" class="h-12 w-auto">
-                        <p class="mt-4 text-sm leading-7 text-bio-ice/80">بيوكسون لاستيراد وتصدير الأدوية. نصل الدواء الموثوق إلى شركاء الرعاية الصحية.</p>
+                        <img src="{{ asset('images/logo.svg') }}" alt="{{ __('messages.brand') }}" class="h-12 w-auto">
+                        <p class="mt-4 text-sm leading-7 text-bio-ice/80">{{ __('messages.footer_about') }}</p>
                     </div>
                     <div>
-                        <h2 class="font-bold text-bio-white">روابط</h2>
+                        <h2 class="font-bold text-bio-white">{{ __('messages.links') }}</h2>
                         <ul class="mt-4 space-y-2 text-sm">
-                            <li><a href="{{ route('home') }}" class="hover:text-bio-cyan">الرئيسية</a></li>
-                            <li><a href="{{ route('products.index') }}" class="hover:text-bio-cyan">المنتجات</a></li>
-                            <li><a href="{{ route('contact.index') }}" class="hover:text-bio-cyan">تواصل معنا</a></li>
+                            <li><a href="{{ route('home') }}" class="hover:text-bio-cyan">{{ __('messages.home') }}</a></li>
+                            <li><a href="{{ route('products.index') }}" class="hover:text-bio-cyan">{{ __('messages.products') }}</a></li>
+                            <li><a href="{{ route('contact.index') }}" class="hover:text-bio-cyan">{{ __('messages.contact') }}</a></li>
                         </ul>
                     </div>
                     <div>
-                        <h2 class="font-bold text-bio-white">التواصل</h2>
-                        <p class="mt-4 text-sm">Syria - Aleppo</p>
+                        <h2 class="font-bold text-bio-white">{{ __('messages.footer_contact') }}</h2>
+                        <p class="mt-4 text-sm">{{ __('messages.syria_aleppo') }}</p>
                         <a href="mailto:contact@bioexon.org" class="mt-2 inline-block text-sm text-bio-cyan hover:text-bio-white">contact@bioexon.org</a>
                     </div>
                 </div>
                 <div class="border-t border-white/10 py-4 text-center text-xs text-bio-ice/60">
-                    © {{ date('Y') }} بيوكسون. جميع الحقوق محفوظة.
+                    {{ __('messages.copyright', ['year' => date('Y')]) }}
                 </div>
             </footer>
         </div>

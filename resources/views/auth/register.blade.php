@@ -4,35 +4,35 @@
 
         <!-- Name -->
         <div>
-            <x-input-label for="name" value="الاسم" />
+            <x-input-label for="name" :value="__('messages.name')" />
             <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <!-- Email Address -->
         <div class="mt-4">
-            <x-input-label for="email" value="البريد الإلكتروني" />
+            <x-input-label for="email" :value="__('messages.email')" />
             <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <!-- Phone -->
         <div class="mt-4">
-            <x-input-label for="phone" value="رقم الهاتف" />
+            <x-input-label for="phone" :value="__('messages.phone')" />
             <x-text-input id="phone" class="block mt-1 w-full" type="tel" name="phone" :value="old('phone')" autocomplete="tel" />
             <x-input-error :messages="$errors->get('phone')" class="mt-2" />
         </div>
 
         <!-- Company Name -->
         <div class="mt-4">
-            <x-input-label for="company_name" value="اسم الشركة" />
+            <x-input-label for="company_name" :value="__('messages.company_name')" />
             <x-text-input id="company_name" class="block mt-1 w-full" type="text" name="company_name" :value="old('company_name')" autocomplete="organization" />
             <x-input-error :messages="$errors->get('company_name')" class="mt-2" />
         </div>
 
         <!-- Password -->
         <div class="mt-4">
-            <x-input-label for="password" value="كلمة المرور" />
+            <x-input-label for="password" :value="__('messages.password')" />
 
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
@@ -44,7 +44,7 @@
 
         <!-- Confirm Password -->
         <div class="mt-4">
-            <x-input-label for="password_confirmation" value="تأكيد كلمة المرور" />
+            <x-input-label for="password_confirmation" :value="__('messages.confirm_password')" />
 
             <x-text-input id="password_confirmation" class="block mt-1 w-full"
                             type="password"
@@ -55,11 +55,11 @@
 
         <div class="flex items-center justify-end mt-4">
             <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                لديك حساب؟ تسجيل الدخول
+                {{ __('messages.already_have_account') }}
             </a>
 
             <x-primary-button class="ms-4">
-                إنشاء الحساب
+                {{ __('messages.create_account') }}
             </x-primary-button>
         </div>
     </form>
