@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\ContactMail;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class ContactController extends Controller
@@ -19,23 +18,30 @@ class ContactController extends Controller
     {
         $validated = $request->validate([
             'subject' => ['required', 'string', 'max:255'],
-            'message' => ['required', 'string', 'max:5000'],
+            'message' => ['required', 'string', 'max:1000'],
         ], [
             'subject.required' => 'الموضوع مطلوب.',
             'message.required' => 'نص الرسالة مطلوب.',
         ]);
 
-        $user = $request->user();
+        return redirect()->away($this->whatsAppUrl($request->user(), $validated['subject'], $validated['message']));
+    }
 
-        Mail::to('contact@bioexon.org')->send(new ContactMail(
-            senderName: $user->name,
-            senderEmail: $user->email,
-            senderPhone: $user->phone,
-            senderCompany: $user->company_name,
-            subjectLine: $validated['subject'],
-            messageBody: $validated['message'],
-        ));
+    /**
+     * Build a WhatsApp link that opens a chat with the contact number and the message already filled in.
+     */
+    private function whatsAppUrl(User $user, string $subject, string $message): string
+    {
+        $text = implode("\n", [
+            __('messages.subject').': '.$subject,
+            __('messages.name').': '.$user->name,
+            __('messages.company_name').': '.($user->company_name ?: '—'),
+            __('messages.message').': '.$message,
+            '',
+            __('messages.phone').': '.($user->phone ?: '—'),
+            __('messages.email').': '.$user->email,
+        ]);
 
-        return back()->with('status', 'تم إرسال رسالتك بنجاح.');
+        return 'https://wa.me/'.config('services.whatsapp.contact_number').'?text='.rawurlencode($text);
     }
 }

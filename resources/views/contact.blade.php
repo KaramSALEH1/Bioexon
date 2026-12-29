@@ -20,7 +20,7 @@
                 </div>
                 <div>
                     <label for="message" class="block text-sm font-semibold">{{ __('messages.message') }}</label>
-                    <textarea id="message" name="message" rows="6" required class="mt-2 w-full rounded-xl border-bio-blue/20 focus:border-bio-primary focus:ring-bio-primary">{{ old('message') }}</textarea>
+                    <textarea id="message" name="message" rows="6" maxlength="1000" required class="mt-2 w-full rounded-xl border-bio-blue/20 focus:border-bio-primary focus:ring-bio-primary">{{ old('message') }}</textarea>
                     @error('message')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror

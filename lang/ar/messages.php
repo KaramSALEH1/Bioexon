@@ -100,5 +100,4 @@ return [
     'no_services_yet' => 'لا توجد خدمات.',
     'update' => 'تحديث',
     'cancel' => 'إلغاء',
-    'contact_email_heading' => 'رسالة جديدة من موقع بيوكسون',
 ];

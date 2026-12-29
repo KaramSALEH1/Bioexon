@@ -100,5 +100,4 @@ return [
     'no_services_yet' => 'No services.',
     'update' => 'Update',
     'cancel' => 'Cancel',
-    'contact_email_heading' => 'New message from the Bioexon website',
 ];

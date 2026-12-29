@@ -2,13 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ContactMail;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -44,27 +42,31 @@ class BioexonTest extends TestCase
         $this->get(route('contact.index'))->assertRedirect(route('login'));
     }
 
-    public function test_contact_mail_uses_the_authenticated_account(): void
+    public function test_contact_form_opens_whatsapp_with_the_message_and_account_details(): void
     {
-        Mail::fake();
-
         $user = User::factory()->create([
             'name' => 'سارة',
             'email' => 'sara@example.com',
-            'phone' => '0999000000',
+            'phone' => '+963999000000',
             'company_name' => 'صيدلية النور',
         ]);
 
-        $this->actingAs($user)->post(route('contact.send'), [
+        $response = $this->actingAs($user)->withSession(['locale' => 'ar'])->post(route('contact.send'), [
             'subject' => 'طلب توريد',
-            'message' => 'نحتاج عرض أسعار.',
-        ])->assertRedirect();
+            'message' => 'نحتاج عرض أسعار & كميات.',
+        ]);
 
-        Mail::assertSent(ContactMail::class, function (ContactMail $mail) {
-            return $mail->hasTo('contact@bioexon.org')
-                && $mail->senderEmail === 'sara@example.com'
-                && $mail->subjectLine === 'طلب توريد';
-        });
+        $text = implode("\n", [
+            'الموضوع: طلب توريد',
+            'الاسم: سارة',
+            'اسم الشركة: صيدلية النور',
+            'الرسالة: نحتاج عرض أسعار & كميات.',
+            '',
+            'رقم الهاتف: +963999000000',
+            'البريد الإلكتروني: sara@example.com',
+        ]);
+
+        $response->assertRedirect('https://wa.me/963944070011?text='.rawurlencode($text));
     }
 
     public function test_non_admin_cannot_open_the_dashboard(): void
